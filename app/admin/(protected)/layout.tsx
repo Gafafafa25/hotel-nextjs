@@ -13,9 +13,11 @@ export default async function AdminLayout({children}: { children: React.ReactNod
         // return <LoginForm/>
     }
 
-    if (admin.role !== 'admin') {
-        return <div>Have not access</div>
-    }
+    // if (admin.role !== 'admin') {
+    //     return <div>Have not access</div>
+    // }
+
+    //todo: admin.role !== 'intern', admin.role !== 'manager'
 
     return(
         <div className="flex min-h-screen">

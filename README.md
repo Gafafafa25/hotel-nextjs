@@ -6,8 +6,6 @@
 - npm
 - PostgreSQL
 - docker
-
-## Design
 - Tailwind CSS
 
 ## How to create project:
