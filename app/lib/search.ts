@@ -29,7 +29,6 @@
 // }
 //
 // //get the nearest check‑in date - today
-import {pool} from "@/app/lib/db";
 
 export function getTodayString(): string {
     return new Date().toISOString().split('T')[0];

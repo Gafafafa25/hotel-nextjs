@@ -1,4 +1,4 @@
-## About
+## About:
 - This is a hotel app. Guests can search, filter by dates/prices/amenities, view the room card, and book rooms. For the administrator, there is a dashboard with bookings and their management, as well as the ability to add rooms and staff.
 
 ## You need:

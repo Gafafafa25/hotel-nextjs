@@ -19,6 +19,18 @@ export async function getAvailableRooms(checkIn: string, checkOut: string, guest
     return result.rows;
 }
 
+export async function isAvailableRoom(checkIn: string, checkOut: string, roomId: number) {
+    const result = await pool.query(
+        'SELECT * ' +
+        'FROM reservations res ' +
+        'WHERE res.room_id = $1 ' +
+        'AND res.check_in < $3::date ' +
+        'AND res.check_out > $2::date', [roomId, checkIn, checkOut]
+    )
+    // return !result. rows[0]
+    return result.rows[0] ? false : true
+}
+
 export async function getRoomsByIds(room_ids: number[]) {
     const result = await pool.query(
         'SELECT * FROM rooms ' +

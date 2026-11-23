@@ -1,5 +1,4 @@
 import {ChangeEvent, FormEvent, useRef, useState} from "react";
-import {serializeValidationErrorsToFlight} from "next/dist/server/app-render/dev-validation-error-delivery";
 import {Room} from "@/app/types/room";
 
 const AMENITIES_OPTIONS = [

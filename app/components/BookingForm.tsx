@@ -1,8 +1,9 @@
 "use client"
 
-import {FormEvent, useState} from "react";
+import {FormEvent, useEffect, useState} from "react";
 import {getTodayString} from "@/app/lib/search";
 import {useRouter} from "next/navigation";
+import {isAvailableRoom} from "@/app/lib/rooms";
 
 
 export default function BookingForm({check_in, check_out, room_id, room_name}:
@@ -19,11 +20,28 @@ export default function BookingForm({check_in, check_out, room_id, room_name}:
     const [message, setMessage] = useState("")
     const router = useRouter()
 
-
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault()
 
-        const response = await fetch("api/book", {
+        const checkRanges = await fetch("api/book/availability",{
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(form)
+        })
+        const result = await checkRanges.json()
+
+        if (!result.ok) {
+            setMessage("Availability dates error")
+            return
+        }
+        if (!result.availability) {
+            setMessage("This room is not available for the selected dates.")
+            return
+        }
+
+        const response = await fetch("api/book/reservation", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -88,6 +106,7 @@ export default function BookingForm({check_in, check_out, room_id, room_name}:
             rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
                         Book
                     </button>
+                    <p className="text-red-500 text-sm">{message}</p>
                 </form>
             </div>
         </main>
