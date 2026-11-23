@@ -14,3 +14,8 @@ export async function getAllGuestsNames() {
     const result = await pool.query('SELECT id, name FROM guests')
     return result.rows
 }
+
+export async function getAllGuestsInfo() {
+    const result = await pool.query('SELECT id, name, passport FROM guests')
+    return result.rows
+}

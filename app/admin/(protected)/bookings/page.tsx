@@ -1,4 +1,4 @@
-import {getAllBookings, getAllGuests, getAllGuestsNames} from "@/app/lib/admin-bookings";
+import {getAllBookings, getAllGuests, getAllGuestsInfo, getAllGuestsNames} from "@/app/lib/admin-bookings";
 import {getRooms, getRoomsByIds} from "@/app/lib/rooms";
 import BookingCard from "@/app/components/BookingCard";
 import {getTodayString} from "@/app/lib/search";
@@ -10,7 +10,8 @@ export default async function allBookingsPage() {
     const rooms = await getRooms()
     const roomsMap = new Map(rooms.map(r => [r.id, r]))
 
-    const guests = await getAllGuestsNames()
+    // const guests = await getAllGuestsNames()
+    const guests = await getAllGuestsInfo()
     const guestsMap = new Map(guests.map(g => [Number(g.id), g]))
 
     return (
@@ -21,7 +22,7 @@ export default async function allBookingsPage() {
                     {bookings.map((booking) => {
                         const room = roomsMap.get(booking.room_id)
                         const guest = guestsMap.get(booking.guest_id)
-                        return <BookingCard key={booking.id} name={guest.name} checkIn={booking.check_in}
+                        return <BookingCard key={booking.id} name={guest.name} passport={guest.passport} checkIn={booking.check_in}
                                             checkOut={booking.check_out}
                                             roomName={room.name}
                                             booked={booking.created_at}/>

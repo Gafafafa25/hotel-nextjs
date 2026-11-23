@@ -3,8 +3,9 @@
 
 import {getTodayString} from "@/app/lib/search";
 
-export default function BookingCard({name, checkIn, checkOut, roomName, booked}: {
+export default function BookingCard({name, passport, checkIn, checkOut, roomName, booked}: {
     name?: string,
+    passport?: string,
     checkIn: string,
     checkOut: string,
     roomName: string,
@@ -29,8 +30,9 @@ export default function BookingCard({name, checkIn, checkOut, roomName, booked}:
             : "bg-white border rounded-xl shadow-sm p-5 hover:shadow-md transition-shadow"}>
                 <div className="flex justify-between gap-3 items-start">
                     <h2 className="font-bold text-lg">Room: {roomName}</h2>
-                    <div className="flex items-center gap-3 text-sm text-gray-600 mt-1">
-                        {name ?? (<span>{name}</span>)}
+                    <div className="flex items-center gap-3 text-sm mt-1">
+                        {name && (<span className="text-indigo-500">{name}</span>)}
+                        {passport && (<span>{passport}</span>)}
                         <span>{formatDate(checkIn)} — {formatDate(checkOut)}</span>
                         <span>Booked on {formatDate(booked)}</span>
                         <span>Nights {nights}</span>
