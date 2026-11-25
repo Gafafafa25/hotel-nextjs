@@ -1,26 +1,27 @@
 import {getCurrentAdmin} from "@/app/lib/admin-auth";
-import {redirect} from "next/navigation";
+import {notFound, redirect} from "next/navigation";
 import Sidebar from "@/app/components/Sidebar";
-import LoginForm from "@/app/components/LoginForm";
-
-// export const dynamic = 'force-dynamic'
+import {cookies} from "next/headers";
 
 export default async function AdminLayout({children}: { children: React.ReactNode }) {
-    const admin = await getCurrentAdmin()
 
+
+    // todo: const role = (await cookies().get(admin_session)?.value as | "admin" | "manager" | "intern" | undefined
+    //  const role = (await cookies()).get("admin_session")?.value as | "admin" | "manager" | "intern" | undefined
+
+    const admin = await getCurrentAdmin()
+    // todo: убрать этот if
     if (!admin) {
-        redirect('/admin/login') //error
-        // return <LoginForm/>
+        redirect('/admin/login')
     }
 
-    // if (admin.role !== 'admin') {
-    //     return <div>Have not access</div>
-    // }
+    // if(!role) redirect("/admin/login")
+    //todo: ?  добавить + проверить путь для login:  if(!role) redirect("/login")
 
-    //todo: admin.role !== 'intern', admin.role !== 'manager'
 
     return(
         <div className="flex min-h-screen">
+            {/*<Sidebar role={role}/>*/}
             <Sidebar role={admin.role}/>
             <main className="flex-1 p-6">{children}</main>
         </div>

@@ -7,6 +7,8 @@ const allNavItems = [
 ]
 
 export default function Sidebar({role}: {role: string}) {
+    // todo: const pathname = usePathname()
+
     const visibleNavItems = allNavItems.filter(item => item.roles.includes(role))
 
     return (

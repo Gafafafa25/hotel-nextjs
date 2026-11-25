@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
     if (typeof body.room_number !== "string" || typeof body.name !== "string"
         || typeof body.description !== "string" || typeof body.price !== "number" || typeof body.maxGuests !== "number"
-        || !(Array.isArray(body.image) || !(Array.isArray(body.amenities)) || !(body.image.every((img) => typeof img === "string")))
+        || !(Array.isArray(body.image) || !(Array.isArray(body.amenities)) || !((body.image).every((img) => typeof img === "string")))
         // || typeof body.image !== "string" || !(Array.isArray(body.amenities))
         || !(body.amenities.every((amenity) => typeof amenity === "string"))) {
         return NextResponse.json({status: 400, statusText: "Internal Server Error4"})
