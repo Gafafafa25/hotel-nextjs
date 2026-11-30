@@ -9,22 +9,17 @@ const PATH_ROLE_MAP: Record<string, string[]> = {
     "/admin/bookings": ["admin", "manager", "intern"]
 }
 
-// export async function proxy(request: NextRequest) {
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
     const {pathname} = request.nextUrl
-    const userRole = request.cookies.get("admin_session")?.value
-    // const userRole= await getCurrentAdmin()
+    // const userRole = request.cookies.get("admin_session")?.value
+    const userRole= await getCurrentAdmin()
 
-    // console.log(userRole, " role")
-    // console.log(pathname, " paath")
-
-    // const matchedPath = Object.keys(PATH_ROLE_MAP).find((path) => pathname.startsWith(path, 1))
     const matchedPath = Object.keys(PATH_ROLE_MAP).find((path) => pathname.startsWith(path))
 
     if (matchedPath) {
         const allowedRoles = PATH_ROLE_MAP[matchedPath]
-        // if (!userRole || !allowedRoles.includes(userRole.role)) {
-        if (!userRole || !allowedRoles.includes(userRole)) {
+        if (!userRole || !allowedRoles.includes(userRole.role)) {
+        // if (!userRole || !allowedRoles.includes(userRole)) {
             if (!userRole) {
                 return NextResponse.redirect(new URL("/login", request.url))
             }
