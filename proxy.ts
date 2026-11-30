@@ -1,5 +1,4 @@
 import {NextResponse} from "next/server";
-// import {NextRequest, NextResponse} from "next/server";
 import type {NextRequest} from "next/server"
 import {getCurrentAdmin} from "@/app/lib/admin-auth";
 
@@ -11,7 +10,6 @@ const PATH_ROLE_MAP: Record<string, string[]> = {
 
 export async function proxy(request: NextRequest) {
     const {pathname} = request.nextUrl
-    // const userRole = request.cookies.get("admin_session")?.value
     const userRole= await getCurrentAdmin()
 
     const matchedPath = Object.keys(PATH_ROLE_MAP).find((path) => pathname.startsWith(path))
@@ -19,7 +17,6 @@ export async function proxy(request: NextRequest) {
     if (matchedPath) {
         const allowedRoles = PATH_ROLE_MAP[matchedPath]
         if (!userRole || !allowedRoles.includes(userRole.role)) {
-        // if (!userRole || !allowedRoles.includes(userRole)) {
             if (!userRole) {
                 return NextResponse.redirect(new URL("/login", request.url))
             }
