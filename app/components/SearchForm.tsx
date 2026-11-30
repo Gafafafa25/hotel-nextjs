@@ -1,7 +1,7 @@
 "use client"
 
-import {FormEvent, useEffect, useState} from 'react'
-import {getTodayString} from "@/app/lib/search";
+import {FormEvent, useState} from 'react'
+import {getMinDate, getTodayString} from "@/app/lib/search";
 import {useRouter} from "next/navigation";
 import {Room} from "@/app/types/room";
 
@@ -13,41 +13,16 @@ const emptyForm = {
 
 export default function SearchForm() {
     const today = getTodayString()
+    // const time = getTime()
+    // console.log(time, "time")
     const [form, setForm] = useState(emptyForm)
     const [message, setMessage] = useState("")
     const router = useRouter()
 
-
-    // if (!checkIn || !checkOut) {
-    //     setError('Select the check‑in and check‑out dates')
-    //     return
-    // }
-    //
-    // if (new Date(checkOut) <= new Date(checkIn)) {
-    //     setError('Incorrect date interval')
-    // }
-    //
-    // setError('')
-
-    // useEffect(() => {
-    //     if (!checkIn || !checkOut) {
-    //         setError('Select the check‑in and check‑out dates')
-    //         return
-    //     }
-    //
-    //     if (new Date(checkOut) <= new Date(checkIn)) {
-    //         setError('Incorrect date interval')
-    //     }
-    // }, [checkIn, checkOut])
+    const minDate = getMinDate()
 
     async function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
-
-        // const params = new URLSearchParams({
-        //     check_in: form.checkIn,
-        //     check_out: form.checkOut,
-        //     guests: String(form.guests)
-        // })
 
         const url = new URL('/api/search', window.location.origin)
         url.searchParams.set('check_in', form.checkIn);
@@ -57,12 +32,8 @@ export default function SearchForm() {
         const res = await fetch(url.toString())
         const data = await res.json()
 
-        // const response = await fetch(`/api/search?${params.toString()}`, {method: 'GET'})
-
-        // const data = await response.json()
-        // console.log(data.data, " data")
-
         const ids = data.data.map((room: Room) => room.id)
+
 
         if (!data.ok) {
             setMessage("Search error")
@@ -73,19 +44,9 @@ export default function SearchForm() {
         urlResults.searchParams.append('check_in', form.checkIn)
         urlResults.searchParams.append('check_out', form.checkOut)
         urlResults.searchParams.append('guests', String(form.guests))
+
         router.push(urlResults.toString())
-
-        // router.push(`/server-page?items=${encodeURIComponent(param)}`)
-
-        // router.push({
-        //     pathname: '/search',
-        //     query: {
-        //        rooms: '234'
-        //     }
-        // })
-
         router.refresh()
-
     }
 
     return (
@@ -97,7 +58,8 @@ export default function SearchForm() {
                         <input
                             type="date"
                             id="checkIn"
-                            min={today}
+                            min={minDate}
+                            // min={today}
                             value={form.checkIn}
                             onChange={(e) => setForm({...form, checkIn: e.target.value})}
                             className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"

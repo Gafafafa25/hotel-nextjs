@@ -1,3 +1,5 @@
+"use client"
+
 import {ChangeEvent, FormEvent, useRef, useState} from "react";
 import {Room} from "@/app/types/room";
 

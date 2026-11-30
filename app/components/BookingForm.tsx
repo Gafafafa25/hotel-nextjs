@@ -1,7 +1,7 @@
 "use client"
 
 import {FormEvent, useEffect, useState} from "react";
-import {getTodayString} from "@/app/lib/search";
+import {getMinDate, getTodayString} from "@/app/lib/search";
 import {useRouter} from "next/navigation";
 import {isAvailableRoom} from "@/app/lib/rooms";
 
@@ -11,6 +11,7 @@ export default function BookingForm({check_in, check_out, room_id, room_name}:
 
 
     const today = getTodayString()
+    const minDate = getMinDate()
     const emptyForm = {
         checkIn: check_in || "",
         checkOut: check_out || "",
@@ -74,7 +75,8 @@ export default function BookingForm({check_in, check_out, room_id, room_name}:
                         <label className="block text-sm font-medium text-gray-700 mb-1">Check in:
                             <input
                                 type="date"
-                                min={today}
+                                min={minDate}
+                                // min={today}
                                 value={form.checkIn}
                                 onChange={(e) => {
                                     setForm({...form, checkIn: e.target.value})
