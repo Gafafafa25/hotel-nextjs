@@ -1,0 +1,11 @@
+{
+  "common": {
+    "home": "Main",
+    "about": "About",
+    "rooms": "Rooms"
+  },
+  "about": {
+    "title": "About our hotel",
+    "description": "English description"
+  }
+}
