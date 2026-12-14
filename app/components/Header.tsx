@@ -54,6 +54,7 @@ export default async function Header() {
                 }
 
 
+
                 {admin && (<LogoutButton/>)}
                 {guest && (<AccountLogoutButton/>)}
             </nav>
