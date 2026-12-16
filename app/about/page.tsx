@@ -1,4 +1,5 @@
 import type {Metadata} from "next";
+import {useTranslations} from "next-intl";
 
 export const metadata: Metadata = {
     title: "About",
@@ -7,10 +8,12 @@ export const metadata: Metadata = {
 
 
 export default function AboutPage() {
+    const t = useTranslations("about")
+
     return (
         <div className="">
-            <h1 className="">About</h1>
-            <p className="">About page</p>
+            <h1 className="">{t(`Title`)}</h1>
+            <p className="">{t(`Text`)}</p>
         </div>
     );
 }

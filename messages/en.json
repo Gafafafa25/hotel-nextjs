@@ -1,13 +1,19 @@
 {
   "nav": {
-    "Main": "Главная",
-    "About": ""
+    "Main": "Main",
+    "About": "About",
+    "Contacts": "Contacts",
+    "Rooms": "Rooms"
   },
   "header": {
-    "access": "Доступ",
-    "login": "ВХОД/ Регист"
+    "access": "Access",
+    "login": "Login/Register"
   },
   "footer": {
-
+    "description": "Bungalow by the sea"
+  },
+  "about": {
+    "Title": "About",
+    "Text": "About page"
   }
 }

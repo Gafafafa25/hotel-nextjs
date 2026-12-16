@@ -6,18 +6,22 @@ import {getCurrentAdmin} from "@/app/lib/admin-auth";
 import LogoutButton from "@/app/components/LogoutButton";
 import {getCurrentGuest} from "@/app/lib/guest";
 import AccountLogoutButton from "@/app/components/AccountLogoutButton";
+import {getTranslations} from "next-intl/server";
+import LocalSwitcher from "@/app/components/LocalSwitcher";
 
 
 export default async function Header() {
     const admin = await getCurrentAdmin()
     const guest = await getCurrentGuest()
 
+    const t = await getTranslations()
+
     const getNavItems = () => {
         return siteConfig.navItems.map((item) => {
             return <Link key={item.href}
                          href={item.href}
                          className="text-gray-700 hover:text-indigo-600 font-medium transition-colors duration-200"
-            >{item.label}</Link>
+            >{t(`nav.${item.label}`)}</Link>
         })
     }
 
@@ -38,7 +42,7 @@ export default async function Header() {
                         aria-label="bookings"
                         className="flex-shrink-0"
                     ><span className="flex-shrink-0 text-indigo-600">
-                        ACCESS {(admin.role).toUpperCase()} : </span>{(admin.login).toUpperCase()}</Link>
+                        {t(`header.access`)} {(admin.role).toUpperCase()} : </span>{(admin.login).toUpperCase()}</Link>
                     :
                     guest ? <Link
                             href="/account/bookings"
@@ -50,13 +54,14 @@ export default async function Header() {
                             href="/account"
                             aria-label="lk"
                             className="flex-shrink-0 text-indigo-600"
-                        >LOGIN / REGISTER</Link>
+                        >{t(`header.login`)}</Link>
                 }
 
 
 
                 {admin && (<LogoutButton/>)}
                 {guest && (<AccountLogoutButton/>)}
+                <LocalSwitcher/>
             </nav>
         </header>
     )
